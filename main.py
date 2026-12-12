@@ -15,7 +15,10 @@ build_id_regex = "https:\/\/[^/]+\/_next\/static\/([a-zA-Z0-9]+)\/_ssgManifest\.
 
 def find_build_id():
     'products jsons are behind a build ID in their url so I need to figure out the build ID first'
-    store_html = urllib.request.urlopen(store_url)
-    build_id_value = re.search(build_id_regex, store_html)
-    return build_id_value
+    try:
+        store_html = urllib.request.urlopen(store_url)
+        build_id_value = re.search(build_id_regex, store_html)
+        return build_id_value
+    except:
+        return None
 
