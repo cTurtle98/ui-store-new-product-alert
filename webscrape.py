@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+'''
+webscrape.py
+
+will contain the code to download the catalog json objects
+'''
+
+import urllib.request
+import json
+import re
+
+store_url = "https://store.ui.com/us/en"
+build_id_regex = "https:\/\/[^/]+\/_next\/static\/([a-zA-Z0-9]+)\/_ssgManifest\.js"
+
+
+def find_build_id():
+    'products jsons are behind a build ID in their url so I need to figure out the build ID first'
+    store_html = urllib.request.urlopen(store_url)
+    build_id_value = re.search(build_id_regex, store_html)
+    return build_id_value
+
