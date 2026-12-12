@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools", "setuptools-git-versioning"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ui_store_new_product_alert"
+dynamic = ["version"]
+readme = "README.md"
+# TODO: run vermin to find version minimum, assume Python 3.13 (current on Debian stable)
+requires-python = ">=3.13"
+description = "Monitoring tool for new Ubiquiti products"
+
+dependencies = [] # stdlib has everything used for now. No *extra* deps.
+license-files = ["LICENSE.txt"]
+
+[project.scripts]
+check-ui = "webscrape:todo" # TODO: Give program an entrypoint, put its name here.
+
+[tool.setuptools-git-versioning]
+enabled = true
