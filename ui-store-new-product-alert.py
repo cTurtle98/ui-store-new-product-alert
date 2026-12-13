@@ -54,4 +54,15 @@ def fetch_category_json(build_id_value : str, category : str):
     except Exception as e:
             return e
 
-print (fetch_category_json(find_build_id(), UI_STORE_CATEGORIES[0]))
+def parse_products_in_category(category_json_from_store : dict):
+    products : dict = {}
+    for sub_category in category_json_from_store["pageProps"]["subCategories"]:
+        for product in sub_category["products"]:
+            #print(product)
+            #print ("-----------------------------------------------------------------------")
+            products.update({product.get("id"):product})
+    return products
+
+
+
+# print(parse_products_in_category(fetch_category_json(find_build_id(), UI_STORE_CATEGORIES[3])))
