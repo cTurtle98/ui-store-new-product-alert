@@ -9,7 +9,12 @@ import urllib.request
 import json
 import re
 
-store_url : str = "https://store.ui.com/us/en"
+# construct https://store.ui.com/us/en
+
+store_url_base : str = "https://store.ui.com"
+store_country : str = "us"
+store_language : str = "en"
+store_url : str = f"{store_url_base}/{store_country}/{store_language}"
 
 build_id_regex : str = r'https://[^/]+/_next/static/([a-zA-Z0-9]+)/_ssgManifest\.js'
 
@@ -41,3 +46,12 @@ def find_build_id():
 
 # https://store.ui.com/_next/data/<build_id>/us/en/category/<category>.json
 
+def fetch_category_json(build_id_value : str, category : str):
+    category_url : str = f"{store_url_base}/_next/data/{build_id_value}/{store_country}/{store_language}/category/{category}.json"
+    try:
+        sub_categories : dict = json.loads(urllib.request.urlopen(category_url).read().decode("utf-8"))
+        return sub_categories
+    except Exception as e:
+            return e
+
+print (fetch_category_json(find_build_id(), UI_STORE_CATEGORIES[0]))
