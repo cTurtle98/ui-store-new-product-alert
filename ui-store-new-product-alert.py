@@ -2,7 +2,7 @@
 '''
 ui-store-new-product-alert.py
 
-Ubiquiti We Store new priduct detector and discord bot alerter
+Ubiquiti Web Store new product detector and Discord bot alerter
 '''
 
 import urllib.request
@@ -42,20 +42,20 @@ UI_STORE_CATEGORIES = [
 
 
 def find_build_id() -> str:
-    """helper funcion to decode the ui webstore next js build ID from the store homepage content
+    """Funcion to decode the Ui webstore NextJS build ID from the store homepage content
 
-    the UI store is built on shopify with nextjs.
-    nextjs static files are hidden behind a build id in the url.
-    this helper function finds that build ID in the content of the store homepage.
+    The UI store is built on shopify with NextJS.
+    NextJS static files are hidden behind a build ID in the URL.
+    This helper function finds that build ID in the content of the store homepage.
 
     Args:
-        none, uses global variables as input
+        none, uses module constants as input
 
     Returns:
         A string containing the build ID value
 
     Raises:
-        urllib errors
+        Re-raises errors from `urllib.request()`, `re.search()`, and `str.decode()` after logging them.
     """
     try:
         store_html: str = urllib.request.urlopen(
@@ -71,23 +71,27 @@ def find_build_id() -> str:
 
 
 def fetch_category_json(build_id_value: str, category: str) -> dict:
-    """downloads ui store json for a specific category
+    """Downloads Ui store json for a specific category
 
-    the ui store is built on shopify with nextjs
-    shopify normally has a products.json static file you can download to see a catalog of all the products in the store
-    nextjs disables this and instead has products files per category with a build id in the url
-    this helper function takes the build id and which category you want to download, it constructs the url, downloads the file, converts it to a dict and returns the dict.
-    call this function multiple times, once for each category you want to download the file for.
+    The Ui store is built on shopify with NextJS
+    Shopify normally has a `products.json` static file you can download to see a
+    catalog of all the products in the store.
+    NextJS disables this and instead has products files per-category with a
+    build ID in the URL.
+    This function takes the build ID and category to download, constructs the
+    url, downloads the json, converts it to a Python dict and returns that.
+
+    Call this function multiple times, once for each category.
 
     Args:
-        build_id_value (str) : the build id for nextjs for url construction for downloading the json file
-        category (str) : a valid caegory for url construction for json downloading
+        build_id_value (str) : The build ID for NextJS for url construction for downloading the json file
+        category (str) : A category of products to retrieve. Valid values are in the `UI_STORE_CATEGORIES` list.
 
     Returns:
-        a dictoinary containing the content of the json downloaded with the supplied build ID and category
+        A Python dict representation of the downloaded json.
 
     Raises:
-        urllib errors
+        Re-raises errors from `urllib.request` and `str.decode()` after logging them.
     """
     category_url: str = f"{store_url_base}/_next/data/{build_id_value}/{store_country}/{store_language}/category/{category}.json"
     try:
@@ -101,15 +105,15 @@ def fetch_category_json(build_id_value: str, category: str) -> dict:
 
 
 def parse_products_in_category(category_json_from_store: dict) -> dict:
-    """this function parses the nextjs json products category file into a dict of all the products it contains
+    """Parse the NextJS json products category file into a dict of all the products it contains
 
-    drill down in the json files for each category to get the indevidual products and add them all to a dict.
+    Drill down in the json files for each category to get the individual products and add them all to a dict.
 
     Args:
         category_json_from_store (dict) : the dictionary conatining the json downloaded by fetch_category_json
 
     Returns:
-        a dict containing all the products found within the sub-categories in the json from the store.
+        A dict containing all the products found within the sub-categories in the json from the store.
     """
     products: dict = {}
     for sub_category in category_json_from_store["pageProps"]["subCategories"]:
@@ -126,7 +130,7 @@ def parse_products_in_category(category_json_from_store: dict) -> dict:
 
 
 def fetch_ui_store_products() -> dict:
-    """this function chains together the functions above to get a dict of all the products on the ui store defined and within the defined categories
+    """Chains together the functions above to get a dict of all the products on the ui store defined and within the defined categories
 
     Args:
         none
@@ -135,7 +139,7 @@ def fetch_ui_store_products() -> dict:
         dictionary of all products on the store
 
     Raises:
-        any errors from urllib raised by the used functions
+        None of its own (but may encounter errors from other functions in this module)
     """
     ui_store_products: dict = {}
     build_id = find_build_id()
@@ -147,7 +151,7 @@ def fetch_ui_store_products() -> dict:
 
 
 def load_known_products() -> dict:
-    """load known products from products.json file
+    """Load known products from products.json file
 
     Args:
         none
@@ -171,13 +175,13 @@ def load_known_products() -> dict:
 
 
 def save_products(products: dict) -> dict:
-    """save found products to products.json on disk
+    """Save found products to products.json on disk
 
     Args:
         products (dict) : dictionary of all known products
 
     returns:
-        none
+        none # TODO: function annotation says this returns a `dict`. Which is correct?
 
     Raises:
         file errors
@@ -208,3 +212,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
