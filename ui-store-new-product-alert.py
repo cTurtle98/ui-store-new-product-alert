@@ -138,25 +138,60 @@ def fetch_ui_store_products() -> dict:
     return ui_store_products
 
 def load_known_products() -> dict:
-    """"""
+    """load known products from products.json file
+    
+    Args:
+        none
+    
+    Returns:
+        none
+    
+    Raises:
+        file errors
+    """
     products : dict = {}
     try:
         logger.debug("loading products file")
-        with open("products.json") as f:
-            products = json.loads(f.read())
+        with open("products.json", "r") as file:
+            products : dict = json.load(file)
+            logger.debug(type(products))
         return products
     except Exception as e:
             logger.exception(e)
-            raise e
+            return products
 
 def save_products(products : dict) -> dict:
-    """"""
+    """save found products to products.json on disk
+
+    Args:
+        products (dict) : dictionary of all known products
+    
+    returns:
+        none
+    
+    Raises:
+        file errors
+    """
     try:
         logger.debug("saving products file")
-        with open("products.json", "w") as f:
-            f.write(json.dumps(products))
+        with open("products.json", "w") as file:
+            json.dump(products, file)
     except Exception as e:
             logger.exception(e)
             raise e
 
-save_products(fetch_ui_store_products())
+def detect_new_products(known_products : dict, ui_store_products : dict) -> dict:
+    new_products : dict = ui_store_products.copy()
+    for product in known_products:
+        new_products.pop(known_products[product].get("id"), None)
+    return new_products
+
+def main():
+    ui_store_products = fetch_ui_store_products()
+    known_products = load_known_products()
+    new_products = detect_new_products(known_products, ui_store_products)
+    print (new_products)
+    save_products(ui_store_products)
+
+if __name__ == "__main__":
+    main()
