@@ -174,14 +174,14 @@ def load_known_products() -> dict:
         return products
 
 
-def save_products(products: dict) -> dict:
+def save_products(products: dict) -> None:
     """Save found products to products.json on disk
 
     Args:
         products (dict) : dictionary of all known products
 
     returns:
-        none # TODO: function annotation says this returns a `dict`. Which is correct?
+        none
 
     Raises:
         file errors
