@@ -109,8 +109,12 @@ def parse_products_in_category(category_json_from_store : dict) -> dict:
     for sub_category in category_json_from_store["pageProps"]["subCategories"]:
         logger.debug(f"parsing products in subcategory: {sub_category["id"]}")
         for product in sub_category["products"]:
-            logger.debug(f"found product: {product["name"]}")
+            old_len = len(products)
             products.update({product.get("id"):product})
+            if len(products) > old_len:
+                 logger.debug(f"found {product["name"]}, added to products dict")
+            else:
+                 logger.debug(f"DUPLICATE! {product["name"]}")
     return products
 
 def fetch_ui_store_products() -> dict:
