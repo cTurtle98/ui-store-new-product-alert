@@ -8,6 +8,10 @@ Ubiquiti We Store new priduct detector and discord bot alerter
 import urllib.request
 import json
 import re
+import logging
+
+logger = logging.getLogger(__name__)
+logging.basicConfig(filename='ui-store-new-product-alert.log', level=logging.DEBUG)
 
 # construct https://store.ui.com/us/en
 
@@ -54,8 +58,10 @@ def find_build_id() -> str:
     try:
         store_html : str = urllib.request.urlopen(store_url).read().decode("utf-8")
         build_id_value = re.search(build_id_regex, store_html)[1]
+        logger.debug(f"Current BuildID: {build_id_value}")
         return build_id_value
     except Exception as e:
+        logger.exception(e)
         raise e
 
 # https://store.ui.com/_next/data/<build_id>/us/en/category/<category>.json
@@ -81,9 +87,11 @@ def fetch_category_json(build_id_value : str, category : str) -> dict:
     """
     category_url : str = f"{store_url_base}/_next/data/{build_id_value}/{store_country}/{store_language}/category/{category}.json"
     try:
+        logger.debug(f"Fetching Category: {category}")
         sub_categories : dict = json.loads(urllib.request.urlopen(category_url).read().decode("utf-8"))
         return sub_categories
     except Exception as e:
+            logger.exception(e)
             raise e
 
 def parse_products_in_category(category_json_from_store : dict) -> dict:
@@ -99,7 +107,9 @@ def parse_products_in_category(category_json_from_store : dict) -> dict:
     """
     products : dict = {}
     for sub_category in category_json_from_store["pageProps"]["subCategories"]:
+        logger.debug(f"parsing products in subcategory: {sub_category["id"]}")
         for product in sub_category["products"]:
+            logger.debug(f"found product: {product["name"]}")
             products.update({product.get("id"):product})
     return products
 
@@ -120,23 +130,29 @@ def fetch_ui_store_products() -> dict:
     for category in UI_STORE_CATEGORIES:
         category_json = fetch_category_json(build_id, category)
         category_products = parse_products_in_category(category_json)
-        ui_store_products.append(category_products)
+        ui_store_products.update(category_products)
     return ui_store_products
 
 def load_known_products() -> dict:
     """"""
     products : dict = {}
     try:
+        logger.debug("loading products file")
         with open("products.json") as f:
             products = json.loads(f.read())
         return products
     except Exception as e:
+            logger.exception(e)
             raise e
 
 def save_products(products : dict) -> dict:
     """"""
     try:
+        logger.debug("saving products file")
         with open("products.json", "w") as f:
-            f.write(json.dump(products))
+            f.write(json.dumps(products))
     except Exception as e:
+            logger.exception(e)
             raise e
+
+save_products(fetch_ui_store_products())

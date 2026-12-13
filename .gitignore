@@ -1,2 +1,4 @@
 dist/
 *.egg-info/
+ui-store-new-product-alert.log
+config.py
