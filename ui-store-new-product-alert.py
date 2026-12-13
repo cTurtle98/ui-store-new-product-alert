@@ -63,6 +63,12 @@ def parse_products_in_category(category_json_from_store : dict):
             products.update({product.get("id"):product})
     return products
 
+def find_all_products():
+    products : dict = {}
+    build_id = find_build_id()
+    for category in UI_STORE_CATEGORIES:
+        category_json = fetch_category_json(build_id, category)
+        category_products = parse_products_in_category(category_json)
+        products.append(category_products)
+    return products
 
-
-# print(parse_products_in_category(fetch_category_json(find_build_id(), UI_STORE_CATEGORIES[3])))
