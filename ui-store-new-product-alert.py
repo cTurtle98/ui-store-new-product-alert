@@ -9,6 +9,7 @@ import urllib.request
 import json
 import re
 import logging
+import os
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -40,6 +41,7 @@ UI_STORE_CATEGORIES = [
     "all-accessory-tech",
 ]
 
+DISCORD_WEBHOOK: str = os.getenv("DISCORD_WEBHOOK")
 
 def find_build_id() -> str:
     """Funcion to decode the Ui webstore NextJS build ID from the store homepage content
