@@ -72,3 +72,12 @@ def find_all_products():
         products.append(category_products)
     return products
 
+def load_known_products():
+    products : dict = {}
+    with open("products.json") as f:
+        products = json.loads(f.read())
+    return products
+
+def save_products(products : dict):
+    with open("products.json", "w") as f:
+        f.write(json.dump(products))
