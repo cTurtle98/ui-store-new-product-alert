@@ -169,7 +169,7 @@ def load_known_products() -> dict:
         logger.debug("loading products file")
         with open("products.json", "r") as file:
             products: dict = json.load(file)
-            logger.debug(type(products))
+            logger.debug(f"loaded known_products is type {type(products)}")
         return products
     except Exception as e:
         logger.exception(e)
@@ -192,6 +192,7 @@ def save_products(products: dict) -> None:
         logger.debug("saving products file")
         with open("products.json", "w") as file:
             json.dump(products, file)
+        return
     except Exception as e:
         logger.exception(e)
         raise e
@@ -203,12 +204,17 @@ def detect_new_products(known_products: dict, ui_store_products: dict) -> dict:
         new_products.pop(known_products[product].get("id"), None)
     return new_products
 
+def discord_alert(product: dict) -> None:
+    
+    return
 
 def main():
     ui_store_products = fetch_ui_store_products()
     known_products = load_known_products()
     new_products = detect_new_products(known_products, ui_store_products)
-    print(new_products)
+    for product in new_products:
+        logger.debug(f"new product {new_products[product]["name"]}")
+        discord_alert(new_products[product])
     save_products(ui_store_products)
 
 
