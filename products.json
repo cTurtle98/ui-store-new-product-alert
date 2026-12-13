@@ -25848,7 +25848,7 @@
             "__typename": "Money"
         },
         "minDisplayRegularPrice": null,
-        "status": "Available",
+        "status": "SoldOut",
         "thumbnail": {
             "id": "2518c08e-e088-420b-8d83-ffa35c358a1c",
             "url": "https://cdn.ecomm.ui.com/products/c2788e1f-8bc1-49a6-86b6-0e1b0660a7e5/2518c08e-e088-420b-8d83-ffa35c358a1c.png",
@@ -25917,13 +25917,13 @@
                 "availableInOtherStores": [],
                 "isVisibleInStore": true,
                 "optionValueIds": [],
-                "status": "Available",
+                "status": "SoldOut",
                 "isPreOrderQueueFull": false,
                 "preOrderCustomerCap": null,
                 "preOrderPurchaseWindowHours": null,
                 "preOrderLaunchDate": null,
-                "soldOutAt": null,
-                "restockEtaAt": null,
+                "soldOutAt": "2026-12-13T15:48:29.847Z",
+                "restockEtaAt": "2026-12-17",
                 "__typename": "StorefrontProductVariant"
             }
         ],
