@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 '''
-webscrape.py
+ui-store-new-product-alert.py
 
-will contain the code to download the catalog json objects
+Ubiquiti We Store new priduct detector and discord bot alerter
 '''
 
 import urllib.request
