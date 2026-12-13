@@ -1,3 +1,4 @@
 dist/
 *.egg-info/
+.env
 ui-store-new-product-alert.log
