@@ -91,12 +91,21 @@ class TechSpec:
 
 
 class Money:
-    pass
+    class Currency(Enum):
+        UNKNOWN = 0 # Unknown to this code base.
+        USD = 1
+
+    amount: int
+    currency: EnumCurrency
 
 
 """Visual Asset, like a thumbnail. First appears in the `class Product`"""
 class Asset:
-    pass
+    identifier: str # TODO: UUID class
+    url: str # TODO: URL class
+    height: int
+    width: int
+    mimeType: str # TODO: mimetype class?
 
 
 """First used in `class Product`
