@@ -45,8 +45,18 @@ class SubCategories:
 class QueryParams:
     category: str
 
+
 """Part of the `class SubCategories` chunk"""
 class StorefrontProduct:
+    class EnumSurchargeTypes(Enum):
+        UNKNOWN = 0 # Unknown to this codebase. Hopefully the variant is known to Ubiquiti.
+        MEMORY = 1
+
+    class EnumAvailabilityStatus(Enum):
+        UNKNOWN = 0
+        AVAILABLE = 1
+        # TODO: Find and enumerate the other statuses
+
     identifier: str # Shaped like a UUID
     slug: str
     historicalSlugs: list[str]
@@ -62,11 +72,11 @@ class StorefrontProduct:
     options: list[]
     taxRate: Option[]
     hasTaxIncludedPrice: bool
-    productSurchargeTypes: list[str]
+    productSurchargeTypes: list[EnumSurchargeTypes]
     minDisplayPrice: Money
     minDisplayPriceWithSurcharges: Money
     minDisplayRegularPrice: Option[]
-    status: str
+    status: EnumAvailabilityStatus
     thumbnail: Asset
     croppedThumbnail: Option[] # null in JSON, presumably this is a `class Asset` instance
     modelMedia: Gallery 
