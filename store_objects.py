@@ -36,7 +36,7 @@ class SubCategories:
     identifier: str # JSON key is "id", but that gets highlighted by my IDE. Hence "ident..."
     canShowCompareView: bool
     hasNewNavigationLayout: bool
-    products: list[Product]
+    products: list[StorefrontProduct]
     sections: Option[]
     fullProducts: Option[]
     useCases: list[]
