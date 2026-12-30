@@ -116,12 +116,12 @@ class Gallery:
     class GalleryItem:
         pass
     
+    identifier: str # Not a UUID, but maybe contains one? "UUID:Category" or something.
     items: list[GalleryItem]
 
 
 class ProductTag:
     name: str
-    typename: str # TODO: `Literal["ProductTag"]`? They're all "ProductTag"
 
 
 class StorefrontProductVariant:
